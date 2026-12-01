@@ -1,0 +1,63 @@
+name: Publish C-News
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - publication.json
+      - Build-Site.ps1
+      - editor/Publication.ps1
+      - editor/Preview.ps1
+      - assets/**
+      - .github/workflows/publish.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.generate.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Validate publication and build reader
+        id: generate
+        shell: pwsh
+        run: |
+          if (-not (Test-Path -LiteralPath './publication.json' -PathType Leaf)) {
+            Write-Host '::notice::Add an exported publication.json to publish C-News.'
+            exit 0
+          }
+          ./Build-Site.ps1 -PublicationPath ./publication.json -OutputDirectory ./_site
+          "ready=true" >> $env:GITHUB_OUTPUT
+      - uses: actions/configure-pages@v5
+        if: steps.generate.outputs.ready == 'true'
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.generate.outputs.ready == 'true'
+        with:
+          path: ./_site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
