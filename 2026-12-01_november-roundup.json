@@ -1,0 +1,177 @@
+{
+  "format": "c-news-publication",
+  "version": 1,
+  "tagline": "Engineering, technology & the business around it.",
+  "announcements": "",
+  "issues": [
+    {
+      "schemaVersion": 1,
+      "title": "The November 2026 Roundup",
+      "postedDate": "2026-12-01",
+      "weekInOneLine": "November 1–30 brought proposed grid rules for large computing loads, new ASHRAE guidance for healthcare and renovation projects, and a construction starts rebound concentrated in manufacturing.",
+      "stories": [
+        {
+          "title": "NERC Files Grid Reliability Standards for Large Computing Loads",
+          "category": "MEP / AEC",
+          "summary": "The proposed standards cover how large computing loads connect to the grid, share operating information, and coordinate protection.",
+          "body": [
+            "On November 16, the North American Electric Reliability Corporation asked the Federal Energy Regulatory Commission to approve three standards for large computing loads on the bulk power system. The package covers interconnection studies and modeling, coordination and information exchange during operation, and protection coordination and disturbance monitoring. The filing is pending federal approval.",
+            "For a data center design team, the filing offers a reason to ask the serving utility early which load models and operating data it will need. Assigning ownership for those inputs during design can keep utility studies and equipment procurement on the same schedule."
+          ],
+          "happened": {
+            "start": "2026-11-16"
+          },
+          "sources": [
+            {
+              "title": "NERC Large Loads Action Plan and November filing update",
+              "url": "https://prod.nerc.com/initiatives/large-loads-action-plan"
+            },
+            {
+              "title": "NERC petition for approval of foundational large load standards",
+              "url": "https://www.nerc.com/globalassets/who-we-are/legal--regulatory/filings--orders/nerc-filings-to-ferc/2026/petition-for-approval-of-foundational-large-load-standards_signed.pdf"
+            }
+          ]
+        },
+        {
+          "title": "ASHRAE Clarifies Room Unit Requirements for Healthcare Spaces",
+          "category": "MEP / AEC",
+          "summary": "An addendum to Standard 170 distinguishes units by filtration and coil type and updates the ventilation tables that govern where they can be used.",
+          "body": [
+            "ASHRAE and ANSI approved Addendum m to Standard 170-2025 on November 19. It defines a room unit as supplemental equipment serving a single space and revises several healthcare ventilation tables. The revised tables distinguish between HEPA and space-specific filtration and between dry and wet cooling coils.",
+            "The distinctions matter when selecting a unit or reviewing a substitution. Check the project's governing edition, the table for the specific room type, and the proposed unit's filtration and coil configuration together."
+          ],
+          "happened": {
+            "start": "2026-11-19"
+          },
+          "sources": [
+            {
+              "title": "ASHRAE Standard 170-2025, Addendum m",
+              "url": "https://www.ashrae.org/file%20library/technical%20resources/standards%20and%20guidelines/standards%20addenda/170_2025_m_2026118.pdf"
+            }
+          ]
+        },
+        {
+          "title": "ASHRAE 189.1 Adds a Building Reuse Path for Alterations",
+          "category": "MEP / AEC",
+          "summary": "Qualifying alterations can use a building reuse path to meet the high-performance building standard's embodied carbon provisions.",
+          "body": [
+            "ASHRAE and ANSI approved Addendum ah to Standard 189.1-2023 on November 24. It revises Section 9.5 to offer a materials procurement path based on global warming potential alongside whole-building life-cycle assessment. Alteration-only projects can also use a building reuse path, subject to the addendum's scope and requirements.",
+            "The applicable path can change what the project needs to document. Design teams can establish which edition governs, what existing work will be retained, and who will collect product declarations if they choose the procurement path."
+          ],
+          "happened": {
+            "start": "2026-11-24"
+          },
+          "sources": [
+            {
+              "title": "ASHRAE Standard 189.1-2023, Addendum ah",
+              "url": "https://www.ashrae.org/file%20library/technical%20resources/standards%20and%20guidelines/standards%20addenda/189_1_2023_ah_20261124.pdf"
+            }
+          ]
+        },
+        {
+          "title": "OpenAI Picks Georgia Campus to Pilot Data Center Load Flexibility",
+          "category": "MEP / AEC",
+          "summary": "The planned Effingham County campus illustrates how a utility could call on a large customer to reduce demand during grid stress.",
+          "body": [
+            "OpenAI announced its Grid Protectors program on November 2 to develop agreements that let utilities call for electricity demand reductions at future campuses. The planned Effingham County campus is the intended pilot. Under a previously announced agreement, Georgia Power can call for up to 1,000 megawatts of flexible demand response once the campus is operating.",
+            "OpenAI says arrangements will vary by location. For designers, the contract terms translate into operating requirements: how much demand has to come off, how fast, for how long, and which electrical and cooling loads need to keep running during the event."
+          ],
+          "happened": {
+            "start": "2026-11-02"
+          },
+          "sources": [
+            {
+              "title": "OpenAI introduces its Grid Protectors program",
+              "url": "https://openai.com/index/grid-protectors-program/"
+            },
+            {
+              "title": "Georgia Power announcement on the Effingham County agreement",
+              "url": "https://www.georgiapower.com/news-hub/press-releases/georgia-power-to-serve-openai-project-in-effingham-county.html"
+            }
+          ]
+        },
+        {
+          "title": "Construction Starts Jump as the Planning Pipeline Cools",
+          "category": "Economy",
+          "summary": "Dodge reported that October starts rose 22.8%, driven by manufacturing, while its measure of projects entering planning fell 9%.",
+          "body": [
+            "Dodge Construction Network reported in November that October construction starts rose 22.8% from September on a seasonally adjusted basis. Manufacturing drove the gain. Dodge said that excluding manufacturing, total starts fell 1.1%.",
+            "Dodge's separate Momentum Index fell 9% in October. That index tracks the value of nonresidential building projects entering planning, and the commercial component fell 13.4%. The two reports describe different points in the project pipeline. Local opportunities and contracted backlog are more directly useful for staffing decisions than either national headline."
+          ],
+          "sources": [
+            {
+              "title": "Dodge Construction Network October construction starts report",
+              "url": "https://www.construction.com/construction-starts-jump-22-8-in-october/"
+            },
+            {
+              "title": "Dodge Construction Network October Momentum Index",
+              "url": "https://www.construction.com/dodge-momentum-index-falls-9-in-october/"
+            }
+          ]
+        },
+        {
+          "title": "Microsoft Expands Copilot Cowork at Ignite",
+          "category": "Artificial Intelligence",
+          "summary": "Microsoft expanded its office-task assistant with Planner integration and began rolling out features that suggest follow-up work and divide tasks among agents.",
+          "body": [
+            "At Ignite on November 17, Microsoft said its Planner integration and Copilot Cowork in Edge for Business were generally available. Features that recommend follow-up work and delegate parts of a job to other agents are rolling out through Microsoft's Frontier early-access program.",
+            "A practical first test for a project team is turning approved meeting notes into proposed Planner tasks. Have the meeting owner verify assignees and due dates before sending the tasks to the team."
+          ],
+          "happened": {
+            "start": "2026-11-17"
+          },
+          "sources": [
+            {
+              "title": "Microsoft Copilot Cowork availability and Ignite announcements",
+              "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/whats-new-in-copilot-cowork-at-ignite-2026/4572242"
+            }
+          ]
+        },
+        {
+          "title": "U.S. Growth Revised Up as October Inflation Runs at 3.8%",
+          "category": "Economy",
+          "summary": "The BEA raised its estimate of third-quarter real GDP growth to a 4.3% annual rate. October consumer spending was nearly flat after inflation.",
+          "body": [
+            "On November 25, the Bureau of Economic Analysis revised annualized third-quarter real GDP growth from 3.4% to 4.3%, following upward revisions to investment and consumer spending. That estimate covers July through September.",
+            "In a separate release the same day, the BEA reported that October prices rose 3.8% from a year earlier on the personal consumption expenditures index. The index excluding food and energy rose 3.3%, and inflation-adjusted consumer spending was nearly flat from September. The releases pair stronger measured summer growth with little movement in real household spending at the start of the fourth quarter."
+          ],
+          "happened": {
+            "start": "2026-11-25"
+          },
+          "sources": [
+            {
+              "title": "BEA third-quarter GDP second estimate and corporate profits",
+              "url": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026/"
+            },
+            {
+              "title": "BEA October 2026 personal income and outlays",
+              "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026/"
+            }
+          ]
+        },
+        {
+          "title": "Anthropic Pushes Back Training for Its Next Frontier Model",
+          "category": "Artificial Intelligence",
+          "summary": "CEO Dario Amodei said the company moved the planned start of initial training from November to January at the earliest.",
+          "body": [
+            "In an essay reported on November 30, Anthropic CEO Dario Amodei said the company postponed the initial training of its next frontier model by at least six weeks. He said Anthropic wanted more time to secure the model's weights and improve how reliably the model follows intended behavior. January is the earliest planned training start, and Amodei said the company may extend the delay.",
+            "For teams evaluating AI tools for production, the delay is a reminder to set acceptance criteria against capabilities they can test today. A training milestone leaves a separate question of when customers will get access."
+          ],
+          "happened": {
+            "start": "2026-11-30"
+          },
+          "sources": [
+            {
+              "title": "Dario Amodei, We Must Pace the Frontier, Part 2",
+              "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+            },
+            {
+              "title": "Associated Press coverage of the November 30 disclosure",
+              "url": "https://apnews.com/article/ef0593546fb705014b86591e35887f81"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
