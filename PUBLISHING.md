@@ -16,8 +16,8 @@
 ## Move a file on GitHub
 
 1. Switch to your working branch and open the file. Click the pencil icon, **Edit this file**.
-2. In the filename box, press **Home**, then **Backspace** to move up one folder. GitHub puts the old folder name into the filename box. Repeat **Home**, then **Backspace** if you need to move up another level.
-3. Select all text in the filename box. Type the full destination path, such as `archived-publications/2026-12-01_november-roundup.json`. The slash moves the folder into the breadcrumb. Check that the intended folder and filename are both correct. To restore a file, use `active-publication/` as the destination.
+2. In the filename box, press **Home**, then **Backspace** to move up from the current folder. For example, from `active-publication/` this brings you back to the repository root. Repeat if the file is deeper.
+3. At the start of the filename, type the destination folder followed by a slash, for example `archived-publications/`. Check the breadcrumb to make sure the original filename appears in the intended folder. To restore a file, use `active-publication/` as the destination.
 4. Click **Commit changes** and commit to the working branch. When swapping the live publication, finish both moves on that branch before merging.
 
 ## Restore a previous publication
