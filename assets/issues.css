@@ -51,26 +51,39 @@
   border-bottom: 1px solid var(--rule);
 }
 
-.issue-columns { gap: clamp(24px, 4vw, 48px); }
+.issue-columns { gap: clamp(24px, 4vw, 48px); --story-text-scale: 1; }
 .issue-heading { padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
 .issue-heading h1 { margin: 0 0 10px; letter-spacing: -.035em; }
+.issue-columns .issue-heading h1 { font-size: calc(clamp(2.2rem, 4.5vw, 3.5rem) * var(--story-text-scale)); }
 .issue-date { margin: 8px 0 0; color: var(--muted); font-size: .82rem; }
+.issue-columns .issue-date { font-size: calc(.82rem * var(--story-text-scale)); }
 .issue-date time { margin-left: .3em; }
 .issue-brief { margin-top: 20px; padding: 14px 17px; background: var(--soft); border-left: 3px solid var(--accent); }
 .issue-brief h2 { color: var(--accent); margin: 0 0 5px; font: 750 .76rem/1.4 system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
 .issue-brief p { margin: 0; }
+.issue-columns .issue-brief h2 { font-size: calc(.76rem * var(--story-text-scale)); }
+.issue-columns .issue-brief p { font-size: calc(1rem * var(--story-text-scale)); }
 .issue-story h2 { letter-spacing: -.025em; overflow-wrap: anywhere; }
+.issue-columns .issue-story h2 { font-size: calc(1.9rem * var(--story-text-scale)); }
+.issue-columns .issue-story .eyebrow { font-size: calc(.75rem * var(--story-text-scale)); overflow-wrap: anywhere; }
 .issue-story[id] { scroll-margin-top: 4.75rem; }
 .issue-story:target h2 { color: var(--accent); }
 .issue-story .summary { max-width: 68ch; margin: 0 0 10px; font-size: calc(1rem * var(--story-text-scale, 1)); }
-.issue-feed.is-compact .issue-story { padding-block: 18px; }
-.issue-feed.is-compact .issue-story > :is(.issue-image, details) { display: none; }
+.issue-compact-meta { display: none; }
+.issue-feed.is-compact .issue-story { padding-block: 10px; }
+.issue-feed.is-compact .issue-story > :is(.eyebrow, .issue-date, .issue-image, details) { display: none; }
+.issue-feed.is-compact .issue-compact-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-bottom: 3px; }
+.issue-feed.is-compact .issue-compact-meta > p { margin: 0; }
+.issue-feed.is-compact .issue-story h2 { font-size: calc(1.3rem * var(--story-text-scale)); margin: 0 0 3px; }
+.issue-feed.is-compact .issue-story .summary { max-width: none; margin: 0; line-height: 1.4; overflow-wrap: anywhere; }
 .issue-image { margin: 16px 0 4px; }
 .issue-image img { display: block; max-width: 100%; max-height: 450px; width: 100%; object-fit: cover; background: var(--soft); border-radius: 4px; }
 .issue-image figcaption { margin-top: 5px; color: var(--muted); font-size: .76rem; }
 .issue-story details { margin-top: 15px; }
 .issue-story summary { width: fit-content; cursor: pointer; color: var(--accent); padding: 5px 9px; border: 1px solid var(--rule); border-radius: 4px; font-size: .88rem; }
 .issue-story summary:hover { background: var(--soft); }
+.issue-columns .issue-story summary, .issue-columns .issue-sources, .issue-columns .issue-sources h3 { font-size: calc(.88rem * var(--story-text-scale)); }
+.issue-columns .issue-image figcaption { font-size: calc(.76rem * var(--story-text-scale)); }
 .expanded-label, details[open] .collapsed-label { display: none; }
 details[open] .expanded-label { display: inline; }
 .issue-story-body { max-width: 70ch; margin-top: 16px; font: calc(1.14rem * var(--story-text-scale, 1))/1.8 Georgia, serif; overflow-wrap: anywhere; white-space: pre-wrap; }
@@ -86,6 +99,10 @@ details[open] .expanded-label { display: inline; }
 .issue-contents li + li { border-top: 1px solid var(--rule); }
 .issue-contents a { display: block; padding: 8px 0; color: var(--accent); font-size: .9rem; line-height: 1.45; overflow-wrap: anywhere; }
 .recent-editions .headline { overflow-wrap: anywhere; }
+.issue-columns .sidebarsection h2 { font-size: calc(1.45rem * var(--story-text-scale)); }
+.issue-columns .issue-announcements p { font-size: calc(.95rem * var(--story-text-scale)); }
+.issue-columns .issue-contents a { font-size: calc(.9rem * var(--story-text-scale)); }
+.issue-columns .recent-editions .headline { font-size: calc(1.15rem * var(--story-text-scale)); }
 .issue-shell .empty h1 { font-size: 2.3rem; }
 
 .issue-archive { padding: 28px 0 48px; }

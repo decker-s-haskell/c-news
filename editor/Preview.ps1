@@ -14,6 +14,9 @@ function Get-NewsStoryHtml($Story, [int]$Position, [switch]$Expanded) {
         }
         "<p class='issue-date'>Happened <time datetime='$(ConvertTo-NewsHtmlText $Story.happened.start)'>$date</time></p>"
     }
+    $compactMeta = if ($category -or $when) {
+        "<div class='issue-compact-meta'>$category$when</div>"
+    }
     $image = if ($Story.image) {
         $src = if ($Story.image.url) { $Story.image.url } else { "data:$($Story.image.asset.mediaType);base64,$($Story.image.asset.base64)" }
         $credit = if ($Story.image.credit) { "<figcaption><a href='$(ConvertTo-NewsHtmlText $Story.image.credit.url)' rel='noreferrer'>$(ConvertTo-NewsHtmlText $Story.image.credit.title)</a></figcaption>" }
@@ -26,7 +29,7 @@ function Get-NewsStoryHtml($Story, [int]$Position, [switch]$Expanded) {
     $paragraphs = @(foreach ($part in $Story.body) { "<p>$(ConvertTo-NewsHtmlText $part)</p>" }) -join ''
     $open = if ($Expanded) { ' open' }
     @"
-<article id="story-$Position" tabindex="-1" class="storycard issue-story">$category<h2>$(ConvertTo-NewsHtmlText $Story.title)</h2>$summary$when$image
+<article id="story-$Position" tabindex="-1" class="storycard issue-story">$compactMeta$category<h2>$(ConvertTo-NewsHtmlText $Story.title)</h2>$summary$when$image
 <details$open><summary><span class="collapsed-label">Read Story</span><span class="expanded-label">Collapse Story</span></summary>
 <div class="issue-story-body">$paragraphs</div>$links</details></article>
 "@
