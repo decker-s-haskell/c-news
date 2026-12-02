@@ -1,18 +1,27 @@
-# C-News reader on GitHub Pages
+# Publishing C-News
 
-This repository is the public source for the C-News reader site. It builds from a publication JSON file exported by the C-News Windows app.
+[Read the live edition](https://decker-s-haskell.github.io/c-news/).
 
-## One-time setup
+- [active-publication/](active-publication/) holds the one complete publication JSON that GitHub Pages reads.
+- [archived-publications/](archived-publications/) holds older complete exports. Changes confined to that folder do not trigger publishing.
 
-1. Use a dedicated public GitHub repository with `main` as the default branch. Copy in the deployment files, including `.github/workflows/publish.yml`.
-2. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
-3. Review the publication in the Windows app. Choose **Export Publication** and name the file `YYYY-MM-DD_comment.json`, such as `2026-12-01_november-roundup.json`. Upload it to `publications-archive/` and commit it directly to `main`.
-4. Open **Actions → Publish C-News** to check the build and deployment. Open the site URL from the deployment job after it succeeds.
+## Publish a new export
 
-## Update an edition
+1. Open the live site's **Download Publication JSON** in the Windows C-News editor. Edit, preview, then **Export Publication** as `YYYY-MM-DD_comment.json`.
+2. On GitHub, choose **Code**, open the **main** branch picker, and create a branch such as `publish-december-roundup` from **main**.
+3. On your new branch, move the current JSON from **active-publication** to **archived-publications** using the steps below. Upload the new export using **active-publication → Add file → Upload files** and commit it to your branch.
+4. Open a pull request from your branch into **main**. In **Files changed**, verify that the old export moved to the archive and the active folder will contain exactly one JSON. Merge to publish both changes together.
+5. Open **Actions → Publish C-News** and wait for the build and deployment to pass. Check the live issue and its **Download Publication JSON**.
 
-Import the live site's **Download Publication JSON** file or your latest local export into C-News. Add or edit issues, then preview and export. On GitHub, open **Code → publications-archive → Add file → Upload files**. Upload one dated publication JSON per commit to `main`. The most recently added or changed matching file wins, regardless of its date or comment. Use a new comment for a same-day correction to keep both files in the repository.
+## Move a file on GitHub
 
-Existing dated publication files and `publication.json` at the repository root remain eligible in commit order. The live site's download is always named `publication.json`. To retry the latest upload, run **Publish C-News** manually on `main` from the Actions tab. To restore an earlier edition set, upload it to `publications-archive/` with a new dated filename. If validation fails, the deploy job does not run.
+1. Switch to your working branch and open the file. Click the pencil icon, **Edit this file**.
+2. In the filename box, press **Home**, then **Backspace** to move up from the current folder. For example, from `active-publication/` this brings you back to the repository root. Repeat if the file is deeper.
+3. At the start of the filename, type the destination folder followed by a slash, for example `archived-publications/`. Check the breadcrumb to make sure the original filename appears in the intended folder. To restore a file, use `active-publication/` as the destination.
+4. Click **Commit changes** and commit to the working branch. When swapping the live publication, finish both moves on that branch before merging.
 
-The public repo contains the reader build files and publication JSON. Keep the editor, test fixture, and local previews in the editor workspace.
+## Restore a previous publication
+
+Use the same branch and pull request process. Move the current export to the archive and the chosen older export into **active-publication**. If the active folder contains zero or multiple JSON files, or its export fails validation, the workflow stops and the last successful release stays live.
+
+For a new repository, set **Settings → Pages → Source** to **GitHub Actions**. To rebuild the active publication without changing files, run **Publish C-News** manually from **Actions** on **main**.
