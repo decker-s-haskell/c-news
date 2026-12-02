@@ -4,9 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - publication.json
-      - '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]_*.json'
-      - 'publications-archive/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]_*.json'
+      - 'active-publication/**'
       - Build-Site.ps1
       - editor/Publication.ps1
       - editor/Preview.ps1
@@ -25,54 +23,26 @@ jobs:
   build:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    outputs:
-      ready: ${{ steps.generate.outputs.ready }}
     steps:
       - uses: actions/checkout@v6
         with:
-          fetch-depth: 0
           persist-credentials: false
       - name: Validate publication and build reader
-        id: generate
         shell: pwsh
         run: |
-          $paths = @(
-            ':(top,literal)publication.json',
-            ':(top,glob)[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]_*.json',
-            ':(top,glob)publications-archive/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]_*.json'
-          )
-          $candidate = $null
-          $commits = @(git log --first-parent --format=%H HEAD -- @paths)
-          if ($LASTEXITCODE) { throw 'Could not read the publication commit history.' }
-          foreach ($commit in $commits) {
-            $names = @(git -c core.quotePath=false diff-tree --root --diff-merges=first-parent --no-commit-id --name-only -r --no-renames --diff-filter=AM $commit -- @paths)
-            if ($LASTEXITCODE) { throw "Could not read publication changes in $commit." }
-            $available = @($names | Where-Object {
-              ($_ -cmatch '^(publication|(?:publications-archive/)?[0-9]{4}-[0-9]{2}-[0-9]{2}_[^/]+)\.json$') -and
-                (Test-Path -LiteralPath $_ -PathType Leaf)
-            })
-            if ($available.Count -gt 1) {
-              throw 'Upload one publication file per commit so C-News knows which edition to publish.'
-            }
-            if ($available.Count -eq 1) { $candidate = $available[0]; break }
+          $files = @(Get-ChildItem -LiteralPath ./active-publication -File -Filter '*.json' -ErrorAction SilentlyContinue)
+          if ($files.Count -ne 1) {
+            throw 'Put exactly one complete publication JSON in active-publication/. Keep older exports in archived-publications/.'
           }
-          if (-not $candidate) {
-            Write-Host '::notice::Add publications-archive/YYYY-MM-DD_comment.json to publish C-News.'
-            exit 0
-          }
-          Write-Host "Publishing $candidate"
-          ./Build-Site.ps1 -PublicationPath $candidate -OutputDirectory ./_site
-          "ready=true" >> $env:GITHUB_OUTPUT
+          Write-Host "Publishing active-publication/$($files[0].Name)"
+          ./Build-Site.ps1 -PublicationPath $files[0].FullName -OutputDirectory ./_site
       - uses: actions/configure-pages@v5
-        if: steps.generate.outputs.ready == 'true'
       - uses: actions/upload-pages-artifact@v4
-        if: steps.generate.outputs.ready == 'true'
         with:
           path: ./_site
 
   deploy:
     needs: build
-    if: needs.build.outputs.ready == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
