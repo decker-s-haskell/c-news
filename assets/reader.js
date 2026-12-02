@@ -1,4 +1,5 @@
 const controls = document.querySelector(".issue-reading-options");
+const issue = document.querySelector(".issue-columns");
 const feed = document.querySelector(".issue-feed");
 const compact = document.querySelector("#toggle-compact");
 const size = document.querySelector("#story-text-size");
@@ -10,7 +11,7 @@ compact.addEventListener("click", () => {
 });
 
 function applyTextSize() {
-    feed.style.setProperty("--story-text-scale", Number(size.value) / 100);
+    issue.style.setProperty("--story-text-scale", Number(size.value) / 100);
 }
 
 try {
