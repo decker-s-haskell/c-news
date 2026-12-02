@@ -62,10 +62,20 @@ function Get-NewsArchiveHtml($Publication) {
     "<main id='main' class='issue-archive'><h1>Issue Archive</h1>$list</main>"
 }
 
-function Get-NewsPageHtml($Publication, [string]$Title, [string]$Root, [string]$Content, [string]$Current, [switch]$IncludeDownload) {
+function Get-NewsPageHtml($Publication, [string]$Title, [string]$Root, [string]$Content, [string]$Current,
+        [switch]$IncludeDownload, [switch]$ReadingOptions) {
     $homeMark = if ($Current -eq 'home') { " aria-current='page'" }
     $archiveMark = if ($Current -eq 'archive') { " aria-current='page'" }
     $download = if ($IncludeDownload) { "<a href='${Root}publication.json' download='publication.json'>Download Publication JSON</a>" }
+    $controls = if ($ReadingOptions) {
+        @"
+<div class="issue-nav-actions issue-reading-options" hidden>
+  <button type="button" id="toggle-compact">Collapse</button>
+  <label for="story-text-size">Text Size</label>
+  <select id="story-text-size"><option value="100">100%</option><option value="115">115%</option><option value="130">130%</option></select>
+</div><script src="${Root}reader.js" defer></script>
+"@
+    }
     @"
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -73,7 +83,7 @@ function Get-NewsPageHtml($Publication, [string]$Title, [string]$Root, [string]$
 <title>$(ConvertTo-NewsHtmlText $Title) | C-News</title><link rel="stylesheet" href="${Root}reader.css"><link rel="icon" href="${Root}favicon.svg"></head>
 <body><div class="shell issue-shell"><a class="issue-skip" href="#main">Skip to Content</a>
 <header class="masthead"><a class="wordmark" href="${Root}index.html" aria-label="C-News Home">C-News<span class="period">.</span></a><p class="tagline"><span>$(ConvertTo-NewsHtmlText $Publication.tagline)</span></p></header>
-<nav class="issue-nav" aria-label="Publication"><div class="issue-nav-links"><a href="${Root}index.html"$homeMark>Latest Issue</a><a href="${Root}archive/index.html"$archiveMark>Archive</a></div></nav>
+<nav class="issue-nav" aria-label="Publication"><div class="issue-nav-links"><a href="${Root}index.html"$homeMark>Latest Issue</a><a href="${Root}archive/index.html"$archiveMark>Archive</a></div>$controls</nav>
 $Content
 <footer><strong>C-News<span class="period">.</span></strong>$download<span>Developed using ChatGPT by Decker Stokes</span></footer></div></body></html>
 "@
@@ -90,18 +100,20 @@ function Write-NewsReaderSite([string]$Reader, [string]$Assets, $Publication, [s
         '<main id="main" class="issue-archive"><h1>Story Preview</h1>' + (Get-NewsStoryHtml $Story 1 -Expanded) + '</main>'
     } else { Get-NewsReadingHtml $Publication $latest '' }
     $title = if ($Story) { 'Story Preview' } elseif ($latest) { $latest.title } else { 'Latest Issue' }
-    [IO.File]::WriteAllText($homePath,(Get-NewsPageHtml $Publication $title '' $content 'home' -IncludeDownload:$includeDownload),$script:Utf8)
+    $homeOptions = -not $Story -and $latest.stories.Count -gt 0
+    [IO.File]::WriteAllText($homePath,(Get-NewsPageHtml $Publication $title '' $content 'home' -IncludeDownload:$includeDownload -ReadingOptions:$homeOptions),$script:Utf8)
     [IO.File]::WriteAllText($archivePath,(Get-NewsPageHtml $Publication 'Issue Archive' '../' (Get-NewsArchiveHtml $Publication) 'archive' -IncludeDownload:$includeDownload),$script:Utf8)
     foreach ($issue in $Publication.issues) {
         $issueFolder = Join-Path $reader "issues/$($issue.postedDate)"
         [void][IO.Directory]::CreateDirectory($issueFolder)
         $file = Join-Path $issueFolder 'index.html'
-        [IO.File]::WriteAllText($file,(Get-NewsPageHtml $Publication $issue.title '../../' (Get-NewsReadingHtml $Publication $issue '../../') '' -IncludeDownload:$includeDownload),$script:Utf8)
+        [IO.File]::WriteAllText($file,(Get-NewsPageHtml $Publication $issue.title '../../' (Get-NewsReadingHtml $Publication $issue '../../') '' -IncludeDownload:$includeDownload -ReadingOptions:($issue.stories.Count -gt 0)),$script:Utf8)
         if ($Date -eq $issue.postedDate) { $selected = $file }
     }
     $css = @(foreach ($file in @('globals.css','issues.css')) { [IO.File]::ReadAllText((Join-Path $Assets $file),$script:Utf8) }) -join "`n"
     [IO.File]::WriteAllText((Join-Path $reader 'reader.css'),$css,$script:Utf8)
     [IO.File]::Copy((Join-Path $Assets 'favicon.svg'),(Join-Path $reader 'favicon.svg'))
+    [IO.File]::Copy((Join-Path $Assets 'reader.js'),(Join-Path $reader 'reader.js'))
     if ($includeDownload) { [IO.File]::WriteAllBytes((Join-Path $reader 'publication.json'),$PublicationDownload) }
     $selected
 }
